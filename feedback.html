@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - EzPark Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <!-- Firebase Auth -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <!-- Firebase Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>EzPark Admin</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="vehicles.html"><i class="fas fa-car"></i> Vehicles</a></li>
+                    <li><a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+                    <li class="active"><i class="fas fa-comments"></i> Feedback</li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search feedback...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-bell"></i>
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-pic">
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Feedback Overview -->
+                <div class="feedback-overview">
+                    <div class="card stat-card">
+                        <h4>Average Rating</h4>
+                        <div class="rating-display">
+                            <span class="rating-number">4.5</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <p>Based on 150 reviews</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h4>Total Feedback</h4>
+                        <div class="stat-number">150</div>
+                        <p>Last 30 days</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h4>Positive Feedback</h4>
+                        <div class="stat-number">85%</div>
+                        <p>4+ star ratings</p>
+                    </div>
+                </div>
+
+                <!-- Feedback List -->
+                <div class="card feedback-list-container">
+                    <div class="card-header">
+                        <h3>Recent Feedback</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active">All Ratings</button>
+                            <button class="filter-btn">5 Star</button>
+                            <button class="filter-btn">4 Star</button>
+                            <button class="filter-btn">3 Star & Below</button>
+                        </div>
+                    </div>
+                    <div class="feedback-list">
+                        <div class="feedback-item">
+                            <div class="feedback-header">
+                                <img src="https://via.placeholder.com/30" alt="User" class="feedback-avatar">
+                                <div class="user-info">
+                                    <h4>John Doe</h4>
+                                    <span class="date">2 days ago</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="feedback-text">"Great parking experience! Very convenient and easy to use. The parking slots are well-maintained."</p>
+                            <div class="feedback-actions">
+                                <button class="action-btn reply"><i class="fas fa-reply"></i> Reply</button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="feedback-item">
+                            <div class="feedback-header">
+                                <img src="https://via.placeholder.com/30" alt="User" class="feedback-avatar">
+                                <div class="user-info">
+                                    <h4>Jane Smith</h4>
+                                    <span class="date">3 days ago</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="feedback-text">"The parking system is very efficient. The staff is helpful and professional. Will definitely use again!"</p>
+                            <div class="feedback-actions">
+                                <button class="action-btn reply"><i class="fas fa-reply"></i> Reply</button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="feedback-item">
+                            <div class="feedback-header">
+                                <img src="https://via.placeholder.com/30" alt="User" class="feedback-avatar">
+                                <div class="user-info">
+                                    <h4>Mike Johnson</h4>
+                                    <span class="date">5 days ago</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="feedback-text">"Decent parking facility. Could improve the lighting in some areas."</p>
+                            <div class="feedback-actions">
+                                <button class="action-btn reply"><i class="fas fa-reply"></i> Reply</button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pagination">
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reply Modal -->
+    <div class="modal" id="replyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reply to Feedback</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="replyForm">
+                <div class="form-group">
+                    <label for="replyText">Your Reply</label>
+                    <textarea id="replyText" required></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="save-btn">Send Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="feedback.js"></script>
+</body>
+</html> 
